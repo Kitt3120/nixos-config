@@ -10,16 +10,13 @@
       ControllerMode = "dual";
       Privacy = "device";
       JustWorksRepairing = "confirm";
+      LE = {
+        MinConnectionInterval = 7;
+        MaxConnectionInterval = 9;
+        ConnectionLatency = 0;
+        ConnectionSupervisionTimeout = 200;
+      };
     };
-
-    # even more fixes for Xbox controllers via Bluetooth
-    LE = {
-      MinConnectionInterval = 7;
-      MaxConnectionInterval = 9;
-      ConnectionLatency = 0;
-      ConnectionSupervisionTimeout = 200;
-    };
-
   };
 
   environment.systemPackages = with pkgs; [ bluez-tools ];
