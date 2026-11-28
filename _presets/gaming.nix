@@ -17,5 +17,8 @@
     ../programs/retroarch.nix
     ../programs/ryubing.nix
     ../programs/steam.nix
+    ../system/kernel/modules/uhid.nix
+    ../system/kernel/modules/xone.nix
+    ../system/kernel/modules/xpadneo.nix
   ];
 }
