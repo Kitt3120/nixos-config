@@ -7,6 +7,7 @@
     ../../programs/aria2.nix
     ../../programs/atop.nix
     ../../programs/atuin.nix
+    ../../programs/bandwhich.nix
     ../../programs/bcachefs-tools.nix
     ../../programs/bubblewrap.nix
     ../../programs/btop.nix
