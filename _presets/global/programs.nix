@@ -5,6 +5,7 @@
     ../../programs/age.nix
     ../../programs/appimage-run.nix
     ../../programs/aria2.nix
+    ../../programs/atop.nix
     ../../programs/atuin.nix
     ../../programs/bcachefs-tools.nix
     ../../programs/bubblewrap.nix
