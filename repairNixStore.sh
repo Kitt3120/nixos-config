@@ -12,6 +12,7 @@ Usage: repair.sh [flake-path] [hostname]
            then the script directory and its parents. Never assume /etc/nixos.
   No host: use the local short hostname.
   A flake.lock is required. No system activation or garbage collection.
+  Final checks include the running system and selected system profile.
 EOF
 }
 if [[ "${1:-}" == -h || "${1:-}" == --help ]]; then usage; exit 0; fi
@@ -67,7 +68,7 @@ exec > >(tee -a "$REPORT/repair.log") 2>&1
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-step() { printf '\n=== [%s/7] %s ===\n' "$1" "$2"; }
+step() { printf '\n=== [%s/8] %s ===\n' "$1" "$2"; }
 exists() { [[ -e "$1" || -L "$1" ]]; }
 
 # Snapshot the registered paths without running the legacy DB verifier,
@@ -187,9 +188,19 @@ present=()
 for path in "${paths[@]}"; do
     if [[ -n "$path" ]] && exists "$path"; then present+=("$path"); fi
 done
-for ((offset=0; offset<${#present[@]}; offset+=BATCH_SIZE)); do
-    printf 'Checking paths %s-%s of %s\n' "$((offset + 1))" "$((offset + BATCH_SIZE < ${#present[@]} ? offset + BATCH_SIZE : ${#present[@]}))" "${#present[@]}"
+# Keep the batch size unchanged, but report progress only about every 10%.
+# Print after verification so the counter reflects completed work.
+total=${#present[@]}
+next_progress=10
+printf 'Checking contents of %s existing store paths...\n' "$total"
+for ((offset=0; offset<total; offset+=BATCH_SIZE)); do
     verify_batch "${present[@]:offset:BATCH_SIZE}"
+    checked=$((offset + BATCH_SIZE < total ? offset + BATCH_SIZE : total))
+    percent=$((checked * 100 / total))
+    if (( percent >= next_progress || checked == total )); then
+        printf 'Verification progress: %3d%% (%d/%d paths checked)\n' "$percent" "$checked" "$total"
+        next_progress=$(( (percent / 10 + 1) * 10 ))
+    fi
 done
 while IFS= read -r path; do
     [[ -n "$path" ]] || continue
@@ -222,6 +233,36 @@ verify_rc=0
 "${NIX[@]}" store verify --all --no-trust --log-format raw \
     2>&1 | tee "$REPORT/final-verify.log" || verify_rc=$?
 
+step 8 'Verify running system and selected system profile closures'
+
+# Resolve each profile link explicitly. A missing link or an unresolvable
+# store path is a failed check, never a successful empty verification.
+verify_system_closure() {
+    local link=$1 log=$2 target rc=0
+    printf 'Checking system closure: %s\n' "$link"
+    if ! target=$(realpath -e -- "$link") || [[ "$target" != /nix/store/* ]]; then
+        printf 'ERROR: Cannot resolve %s to an existing store path.\n' "$link" | tee "$log" >&2
+        return 4
+    fi
+    printf 'Store target: %s\n' "$target" | tee "$log"
+    "${NIX[@]}" store verify --recursive --no-trust --log-format raw "$target" \
+        2>&1 | tee -a "$log" || rc=$?
+    if (( rc != 0 )); then
+        printf 'WARNING: Closure verification failed (exit %s): %s\n' "$rc" "$link" >&2
+    fi
+    return "$rc"
+}
+
+running_rc=0
+profile_rc=0
+verify_system_closure /run/current-system "$REPORT/running-system-verify.log" || running_rc=$?
+verify_system_closure /nix/var/nix/profiles/system "$REPORT/system-profile-verify.log" || profile_rc=$?
+
+closure_status() {
+    if (( $1 == 0 )); then printf 'OK (exit 0)';
+    else printf 'FAILED (exit %s)' "$1"; fi
+}
+
 printf '\n=== Repair summary ===\n'
 printf 'Individual repair attempts: %s\n' "$attempts"
 printf 'Repaired and verified:      %s\n' "$successes"
@@ -229,15 +270,22 @@ printf 'Failed repair attempts:    %s (may include paths later restored)\n' "$fa
 printf 'Still missing:             %s\n' "$(wc -l < "$REPORT/still-missing.txt")"
 printf 'System build successful:   %s\n' "$build_ok"
 printf 'Final verification status: %s\n' "$verify_rc"
+printf 'Running system closure:    %s\n' "$(closure_status "$running_rc")"
+printf 'Selected system profile:   %s\n' "$(closure_status "$profile_rc")"
 printf 'Reports: %s\n' "$REPORT"
 echo 'No system activation, GC, manual DB edits or lock-file updates performed.'
 if [[ -s "$REPORT/still-missing.txt" ]]; then
     echo 'Still missing paths:'
     cat "$REPORT/still-missing.txt"
 fi
-if [[ "$build_ok" != yes || "$verify_rc" != 0 || -s "$REPORT/still-missing.txt" ]]; then
-    echo 'WARNING: Recovery incomplete. Inspect the reports before rebooting.' >&2
+if (( running_rc != 0 || profile_rc != 0 )); then
+    echo 'WARNING: System closure verification failed. Inspect the reports before rebooting.' >&2
     exit 1
 fi
-echo 'Repair completed. Build and store content verification succeeded.'
+if [[ "$build_ok" != yes || "$verify_rc" != 0 || -s "$REPORT/still-missing.txt" ]]; then
+    echo 'WARNING: Recovery incomplete. Both system closures passed, but build/store issues remain.' >&2
+    echo 'Closure checks do not verify the bootloader, hardware or mutable system data.' >&2
+    exit 1
+fi
+echo 'Repair completed. Build, store content and both system closure checks succeeded.'
 echo 'You can now run your normal switch script.'
