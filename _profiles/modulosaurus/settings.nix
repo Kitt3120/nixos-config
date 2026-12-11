@@ -35,7 +35,8 @@
 
     sunshine = {
       settings = {
-        output_name = 1;
+        output_name = "DP-1";
+        capture = "kms";
       };
 
       apps = [
