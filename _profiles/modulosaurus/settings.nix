@@ -37,6 +37,9 @@
       settings = {
         output_name = "DP-1";
         capture = "kms";
+        # Defaults to vulkan, which had bugs in the past. VA-API is good enough and seems solid.
+        # See https://github.com/SunshineStream/Sunshine/issues/6153
+        encoder = "vaapi";
       };
 
       apps = [
@@ -50,8 +53,8 @@
           image-path = "steam.png";
           prep-cmd = [
             {
-              do = "sudo -u torben setsid steam steam://open/bigpicture";
-              undo = "sudo -u torben setsid steam steam://close/bigpicture";
+              do = "/run/current-system/sw/bin/steam steam://open/bigpicture";
+              undo = "/run/current-system/sw/bin/steam steam://close/bigpicture";
             }
           ];
           auto-detach = "true";
