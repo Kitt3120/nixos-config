@@ -40,6 +40,11 @@
         # Defaults to vulkan, which had bugs in the past. VA-API is good enough and seems solid.
         # See https://github.com/SunshineStream/Sunshine/issues/6153
         encoder = "vaapi";
+        # Sunshine is using the new libvirtualhid library to simulate XBox controllers.
+        # Steam does not react to this yet, breaking controller input.
+        # This forces Sunshine to use the old method again
+        # TODO: Remove when Steam supports the new libvirtualhid library
+        gamepad = "x360";
       };
 
       apps = [
