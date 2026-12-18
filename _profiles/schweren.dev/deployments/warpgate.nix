@@ -9,7 +9,7 @@ let
 
   image = {
     nextcloud = "docker.io/library/nextcloud:latest";
-    postgres = "docker.io/library/postgres:18.4";
+    postgres = "docker.io/library/postgres:18";
     redis = "docker.io/library/redis:latest";
   };
 in
