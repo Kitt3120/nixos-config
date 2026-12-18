@@ -8,9 +8,9 @@ let
   proxyListenPort = 18080;
 
   image = {
-    nextcloud = "docker.io/library/nextcloud:35.0.2-apache";
+    nextcloud = "docker.io/library/nextcloud:latest";
     postgres = "docker.io/library/postgres:18.4";
-    redis = "docker.io/library/redis:8.4";
+    redis = "docker.io/library/redis:latest";
   };
 in
 {
