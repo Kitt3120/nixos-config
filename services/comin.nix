@@ -67,6 +67,10 @@ in
   };
 
   config = {
+    nixpkgs.overlays = [
+      inputs.comin.overlays.default
+    ];
+
     services.comin = {
       enable = true;
       postDeploymentCommand = (lib.mkIf config.settings.comin.autoReboot rebootScript);
