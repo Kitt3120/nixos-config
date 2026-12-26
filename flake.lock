@@ -44,6 +44,23 @@
         "type": "github"
       }
     },
+    "davinci-resolve-mcp": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798130768,
+        "narHash": "sha256-rj1e2SkDLpMsAUd5eAOobx4VCMA88PxGAFYXHDfDeNk=",
+        "owner": "samuelgursky",
+        "repo": "davinci-resolve-mcp",
+        "rev": "cad17935f00a1d0ccbcc4f662e88d4b1e9f997b4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "samuelgursky",
+        "ref": "v11.12.1",
+        "repo": "davinci-resolve-mcp",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -277,6 +294,7 @@
       "inputs": {
         "aagl": "aagl",
         "comin": "comin",
+        "davinci-resolve-mcp": "davinci-resolve-mcp",
         "home-manager": "home-manager",
         "nix-alien": "nix-alien",
         "nixos-hardware": "nixos-hardware",
