@@ -23,7 +23,7 @@ let
     text = builtins.readFile ../assets/scripts/davinci-fix-audio.sh;
   };
 
-  mcp-python = pkgs.python312.withPackages (
+  mcp-python = pkgs.python3.withPackages (
     ps:
     let
       mcp-v1 = ps.buildPythonPackage {
