@@ -32,6 +32,11 @@
 
     opendeck-nix.url = "github:Kitt3120/opendeck-nix";
     # not setting the nixpkgs input for opendeck-nix to prevent hash mismatches
+
+    davinci-resolve-mcp = {
+      url = "github:samuelgursky/davinci-resolve-mcp/v11.12.1";
+      flake = false;
+    };
   };
 
   outputs =
