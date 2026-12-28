@@ -5,8 +5,8 @@
     #nixpkgs.url = "git+https://github.com/nixos/nixpkgs?ref=master";
     #nixpkgs.url = "git+https://github.com/nixos/nixpkgs?ref=staging";
     #nixpkgs.url = "git+https://github.com/nixos/nixpkgs?ref=staging-nixos";
-    nixpkgs.url = "git+https://github.com/nixos/nixpkgs?ref=nixos-unstable";
-    #nixpkgs.url = "git+https://github.com/nixos/nixpkgs?ref=nixos-unstable-small";
+    #nixpkgs.url = "git+https://github.com/nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "git+https://github.com/nixos/nixpkgs?ref=nixos-unstable-small";
     #nixpkgs.url = "path:/home/torben/Nextcloud/Programmierung/NixOS/nixpkgs"; # local
 
     nixos-hardware.url = "git+https://github.com/NixOS/nixos-hardware";
