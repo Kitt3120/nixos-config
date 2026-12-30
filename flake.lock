@@ -31,11 +31,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798625538,
-        "narHash": "sha256-Owe8hfI5AuShZxIhPW2UzY2elzaiwwVEeifCu8YyRSI=",
+        "lastModified": 1798651225,
+        "narHash": "sha256-MIGtuX54OtNG0CxQdeTXDztdaLN7koEXKnye/WqD8b0=",
         "ref": "refs/heads/main",
-        "rev": "9d3d611d4041179efc838fff8011cef4c9726caa",
-        "revCount": 605,
+        "rev": "2a326145b2be117162c8e9f85d80a8c8aa0d8eae",
+        "revCount": 607,
         "type": "git",
         "url": "https://github.com/nlewo/comin"
       },
