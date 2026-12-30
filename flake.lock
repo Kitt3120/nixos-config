@@ -31,11 +31,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1798481980,
-        "narHash": "sha256-RcNG05CFN3seH/xEdWIJQqOP1aJIqE5FQyUF/k0jHjo=",
+        "lastModified": 1798625538,
+        "narHash": "sha256-Owe8hfI5AuShZxIhPW2UzY2elzaiwwVEeifCu8YyRSI=",
         "ref": "refs/heads/main",
-        "rev": "9685760c456366506aec823cb225cf6e564f6e07",
-        "revCount": 603,
+        "rev": "9d3d611d4041179efc838fff8011cef4c9726caa",
+        "revCount": 605,
         "type": "git",
         "url": "https://github.com/nlewo/comin"
       },
@@ -133,11 +133,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798619891,
-        "narHash": "sha256-IizZdE5OPn1KCzyF2jpaGKqyQOIrEnoJJxgxK4JD1X0=",
+        "lastModified": 1798625128,
+        "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
         "ref": "refs/heads/master",
-        "rev": "aaa657384d20b27b73f9303f87eebc898d41034c",
-        "revCount": 7732,
+        "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
+        "revCount": 7733,
         "type": "git",
         "url": "https://github.com/nix-community/home-manager"
       },
