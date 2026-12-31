@@ -133,11 +133,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798732857,
-        "narHash": "sha256-6fFWDcqL0PLk7NgDc3ba8EUA8WOsWC13/dM0uPrF+Yg=",
+        "lastModified": 1798734104,
+        "narHash": "sha256-EBfOTNraBMMW7TN1BMB571D4r5aC3E7eRLOfl+CaSck=",
         "ref": "refs/heads/master",
-        "rev": "b6d115908bca2c44d0386ada32214c72142c647a",
-        "revCount": 7745,
+        "rev": "74d075d0d6b249101f52b7c9c2ad9f3967442931",
+        "revCount": 7746,
         "type": "git",
         "url": "https://github.com/nix-community/home-manager"
       },
