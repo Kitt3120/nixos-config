@@ -13,7 +13,7 @@
       cups-pk-helper
       cups-filters
       ghostscript
-      cups-kyocera
+      #cups-kyocera # TODO: Enable again when fixed upstream
       foomatic-db
       foomatic-db-engine
       foomatic-db-ppds
